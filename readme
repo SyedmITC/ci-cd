@@ -435,5 +435,5 @@ explore more:
 * 🔥 Trivy Docker image scanning
 * 🔥 SonarQube dashboard (industry level)
 * 🔥 PR-based CI checks (run only on pull requests)
-*** 🔥 README badges (CI passing, security passed)
+* 🔥 README badges (CI passing, security passed)
 
