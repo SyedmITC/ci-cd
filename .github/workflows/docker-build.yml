@@ -27,6 +27,7 @@ jobs:
       - name: Run Lint
         run: |
           cd backend
+          chmod +x ./node_modules/.bin/*
           npm run lint
 
       - name: Login to DockerHub
