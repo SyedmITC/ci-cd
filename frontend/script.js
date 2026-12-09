@@ -7,25 +7,28 @@ const messageElement = document.getElementById("message");
 
 // Perform backend Express API health check fetch
 async function checkBackendHealth() {
+    const apiHost = `${window.location.hostname}:5000`;
+    const apiUrl = `http://${apiHost}/api/message`;
+
     backendHealthText.textContent = "Connecting...";
     backendHealthIndicator.className = "live-indicator";
     apiStatusVal.textContent = "Checking...";
     apiStatusVal.className = "stat-value";
-    
+
     try {
-        const response = await fetch("http://50.19.45.123:5000/api/message");
-        
+        const response = await fetch(apiUrl);
+
         if (response.ok) {
             const data = await response.json();
-            
+
             // Health Card Info
             backendHealthText.textContent = "Healthy";
             backendHealthIndicator.className = "live-indicator";
-            
+
             // API Status Row
             apiStatusVal.textContent = "200 OK";
             apiStatusVal.className = "stat-value success";
-            
+
             // Render styled raw JSON body
             messageContainer.className = "terminal-block";
             messageElement.innerHTML = `HTTP/1.1 200 OK<br>Content-Type: application/json<br><br>${JSON.stringify(data, null, 2)}`;
@@ -36,12 +39,12 @@ async function checkBackendHealth() {
         // Fallback for offline backend connection
         backendHealthText.textContent = "Offline";
         backendHealthIndicator.className = "live-indicator error";
-        
+
         apiStatusVal.textContent = "Failed / Refused";
         apiStatusVal.className = "stat-value error";
-        
+
         messageContainer.className = "terminal-block error-text";
-        messageElement.innerHTML = `CONNECTION ERROR<br>Host: localhost:5000<br>Status: Refused<br><br>Backend Not Reachable ❌`;
+        messageElement.innerHTML = `CONNECTION ERROR<br>Host: ${apiHost}<br>Status: Refused<br><br>Backend Not Reachable ❌`;
     }
 }
 
